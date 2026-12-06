@@ -791,6 +791,12 @@ body .corkboard-info-widget-icon svg {
   -webkit-backdrop-filter: none;
 }
 
+/* Search options: Obsidian paints this one with --background-secondary */
+.suggestion-container.mod-search-suggestion {
+  border-color: #c7c7c7;
+  background-color: #fff;
+}
+
 :is(
   .suggestion-container,
   .search-info-container,
