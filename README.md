@@ -10,7 +10,7 @@ Corkboard Studio is part of [kobito-tools](https://github.com/kobito-tools), a s
 
 ![Corkboard Studio in dark mode](docs/images/overview-dark.jpg)
 
-All screenshots were taken in the made-up vault in [`demo-vault/`](demo-vault). Obsidian’s own labels appear in Japanese because the app was set to Japanese.
+All screenshots were taken in a small vault of made-up notes, with Obsidian set to English.
 
 ## What it looks like
 
@@ -138,7 +138,7 @@ Things to know while you use it:
 - Your text font and font size in **Settings → Appearance** are used as usual. The theme’s default text font is the system font.
 - Accent color: the theme uses its own blue-gray (light) and sea green (dark) for links and buttons, so the accent color in Settings has no effect.
 - Sticky-note colors are chosen by depth (folders) or by order (bookmarks). You cannot pick a color for a single folder.
-- To change something with your own CSS snippet, most parts can be overridden with plain selectors. A few rules still use `!important` (see [Known limitations](#known-limitations)).
+- To change something with your own CSS snippet, plain selectors are enough. The theme does not use `!important`.
 
 ## Corkboard Info Bar plugin
 
@@ -166,43 +166,16 @@ For details, see the plugin’s README.
 - **The info bar is 44 px high with this theme.** The space is kept only while the plugin is on. Without it, the window starts at the tabs as usual.
 - **Do not reorder the file list with CSS `order`.** Obsidian draws the file list with virtual scrolling (only the rows on screen exist). If a CSS snippet moves rows with `order`, rows disappear or jump while you scroll. Use Obsidian’s sort menu or a plugin to change the order. The theme itself does not use `order`.
 - **Accent color and cursor are replaced.** The accent color setting has no effect, and the mouse pointer is a pencil everywhere except in text.
-- **A few `!important` rules remain.** 35 declarations keep the paper and wood looks against Obsidian’s own hover and selection styles, plus one for “Reduce motion”. To change those parts with your own snippet, you need `!important` too.
 - **Only some views get the notebook.** Markdown, PDF and Bases are drawn as a ring notebook. Canvas, graph and other views keep Obsidian’s look on the desk.
 - **Narrow windows.** Below 700 px wide, frames and margins get thinner.
 - The theme turns off its animations when macOS “Reduce motion” is on.
 - It changes many of Obsidian’s internal class names. A new Obsidian version can break parts of it until the theme is updated.
 
-## For developers
-
-### Try the demo vault
-
-[`demo-vault/`](demo-vault) is a small vault with made-up research notes, reading notes, a project plan and daily notes. Every name in it is fictional. It is the vault used for the screenshots.
-
-To try it, copy the theme into it, then open it with **Open folder as vault** in Obsidian’s vault switcher:
-
-```bash
-mkdir -p "demo-vault/.obsidian/themes/Corkboard Studio"
-```
-
-```bash
-cp theme.css manifest.json "demo-vault/.obsidian/themes/Corkboard Studio/"
-```
-
-For the info bar, also put the plugin’s `main.js`, `manifest.json` and `styles.css` (from the [Corkboard-Obsidian-Plugin](https://github.com/kobito-tools/Corkboard-Obsidian-Plugin) releases) into `demo-vault/.obsidian/plugins/corkboard-info-bar/`.
-
-The demo vault already selects the theme and turns on the plugin. Obsidian asks whether to trust the vault’s author before it turns on the plugin.
-
-### Layout of the theme
-
-`theme.css` starts with a table of contents. Colors are set as variables (`--cc-*`) under `:root, .theme-light` and `.theme-dark`. Textures (wood, cork, rings, paper) are inline SVG, so nothing is loaded from the network.
-
-Section 4 styles the info bar. The plugin’s own `styles.css` places the bar and gives it a plain look with zero-specificity selectors. This theme only sets the size variables (`--cib-height`, `--cib-inset-start`, `--cib-inset-end`) and the wooden look on top, and only while the plugin is on (`body.corkboard-info-bar-active`).
-
-### Issues
+## Issues
 
 Bug reports and requests are welcome in [Issues](../../issues).
 
-### License
+## License
 
 Corkboard Studio is released under the [MIT License](LICENSE).
 
