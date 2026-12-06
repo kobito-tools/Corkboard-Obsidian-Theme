@@ -1,0 +1,9 @@
+# OS
+.DS_Store
+
+# Demo vault: copies of the snippet and plugin, and per-user state
+demo-vault/.obsidian/snippets/
+demo-vault/.obsidian/plugins/
+demo-vault/.obsidian/workspace.json
+demo-vault/.obsidian/workspace-mobile.json
+demo-vault/.trash/
