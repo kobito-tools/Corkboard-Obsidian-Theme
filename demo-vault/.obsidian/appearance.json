@@ -1,8 +1,5 @@
 {
-  "enabledCssSnippets": [
-    "corkboard-studio"
-  ],
-  "cssTheme": "",
+  "cssTheme": "Corkboard Studio",
   "theme": "moonstone",
   "showRibbon": true
 }

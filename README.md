@@ -1,8 +1,8 @@
 # Corkboard Studio
 
-Corkboard Studio is a CSS snippet for Obsidian that turns the window into a stationery desk: a wooden desk frame, cork boards for the sidebars, sticky notes for files and folders, and a ring notebook for the note you are reading.
+Corkboard Studio is an Obsidian theme that turns the window into a stationery desk: a wooden desk frame, cork boards for the sidebars, sticky notes for files and folders, and a ring notebook for the note you are reading.
 
-It is made to go with [Corkboard Info Bar](https://github.com/kobito-tools/CorkboardInfoBar), a small Obsidian plugin that puts the current note, character count, vault stats and a clock in a bar across the top of the window. With this snippet on, that bar becomes wood.
+It pairs with [Corkboard Info Bar](https://github.com/kobito-tools/CorkboardInfoBar), a small Obsidian plugin that puts the current note, character count, vault stats and a clock in a bar across the top of the window. With this theme on, that bar becomes wood. Each one also works on its own.
 
 Corkboard Studio is part of [kobito-tools](https://github.com/kobito-tools), a series of small Mac tools.
 
@@ -73,46 +73,46 @@ The info bar, light and dark.
 
 ## Requirements
 
-- Obsidian 1.5.0 or later, on the desktop. It was made and tested on macOS (Obsidian 1.15.1).
-- The snippet is meant to be used with Obsidian’s default theme. With another community theme turned on, the two are likely to clash.
+- Obsidian 1.5.0 or later. Made for the desktop and tested on macOS (Obsidian 1.15.1). On iPhone, iPad and Android it loads, but it is not designed for small screens (see [Known limitations](#known-limitations)).
 
 ## Install
 
-There are two parts. You can use the snippet alone, but it is designed together with the plugin (see [Known limitations](#known-limitations)).
+There are two parts. Both are in Obsidian’s community lists, and each works without the other.
 
-| Part | What it is | Where it comes from |
+| Part | What it is | Needed? |
 |---|---|---|
-| `snippets/corkboard-studio.css` | The look itself (CSS snippet) | This repository. Goes into `.obsidian/snippets/` in your vault |
-| Corkboard Info Bar | The info bar (community plugin) | Obsidian’s Community plugins, or the [CorkboardInfoBar](https://github.com/kobito-tools/CorkboardInfoBar) repository |
+| Corkboard Studio | The look (community theme) | Yes |
+| [Corkboard Info Bar](https://github.com/kobito-tools/CorkboardInfoBar) | The info bar at the top (community plugin) | Optional |
 
-`.obsidian` is a hidden folder. In Finder, press `⌘⇧.` to show hidden files.
+### The theme
 
-### Get the files
+1. In Obsidian, open **Settings → Appearance**.
+2. Next to **Themes**, click **Manage**, search for “Corkboard Studio”, then click **Install and use**.
 
-In Terminal, run:
-
-```bash
-git clone https://github.com/kobito-tools/CorkboardStudio.git
-```
-
-Or, on this page on GitHub, click **Code → Download ZIP** and double-click the zip to unpack it.
-
-### The CSS snippet
-
-1. Copy `snippets/corkboard-studio.css` into `.obsidian/snippets/` in your vault. Make the `snippets` folder if it is not there.
-2. In Obsidian, open **Settings → Appearance**. Under **CSS snippets**, click the reload button, then turn on `corkboard-studio`.
-3. In the same screen, set **Themes** to the default theme.
-
-### The info bar plugin
+### The info bar plugin (optional)
 
 1. In **Settings → Community plugins**, turn on community plugins if you have not already (Obsidian calls this turning off Restricted mode).
 2. Click **Browse**, search for “Corkboard Info Bar”, then click **Install** and **Enable**.
 
-To install it by hand instead, see the [CorkboardInfoBar](https://github.com/kobito-tools/CorkboardInfoBar) repository. The plugin works without this snippet too; then it uses Obsidian’s own colors.
+| Theme | Plugin | Result |
+|---|---|---|
+| On | Off | The desk, cork boards and notebook. No bar, and no empty space at the top |
+| Off | On | A plain bar in Obsidian’s own colors |
+| On | On | A wooden bar with paper labels and brass pushpins |
 
-To update the snippet later, replace `corkboard-studio.css` with the new one and reload the snippet. The plugin is updated from Community plugins.
+Themes and plugins update from the same screens (**Manage** for the theme, **Check for updates** for the plugin). To remove the theme, choose another one in **Settings → Appearance → Themes**, then uninstall it under **Manage**.
 
-To remove the snippet, turn it off in the settings and delete `corkboard-studio.css`.
+### By hand
+
+If you cannot use the community lists, install the theme by hand:
+
+1. Download `theme.css` and `manifest.json` from the [latest release](../../releases/latest).
+2. In your vault, make the folder `.obsidian/themes/Corkboard Studio/` and put the two files in it. The folder name must be exactly `Corkboard Studio`. `.obsidian` is a hidden folder; in Finder, press `⌘⇧.` to show it.
+3. In **Settings → Appearance → Themes**, choose **Corkboard Studio**. If it is not in the list, restart Obsidian.
+
+To install the plugin by hand, see the [CorkboardInfoBar](https://github.com/kobito-tools/CorkboardInfoBar) repository.
+
+If you used an earlier version of Corkboard Studio as a CSS snippet, turn the snippet off and delete `corkboard-studio.css` from `.obsidian/snippets/` before you switch to the theme.
 
 ## Settings and use
 
@@ -129,20 +129,20 @@ Both modes are built in. Switch with **Settings → Appearance → Base color sc
 
 | Setting | Suggestion |
 |---|---|
-| Appearance → Themes | Default. The snippet sets its own colors |
 | Appearance → Show ribbon | On. The ribbon becomes the row of wooden blocks |
 | Window frame style | Leave it at the default (hidden). The info bar leaves room for the macOS window buttons |
 | Properties in document | “Hidden”, if you show properties in the right sidebar instead. The screenshots use this |
 
 Things to know while you use it:
 
-- Accent color: the snippet uses its own blue-gray (light) and sea green (dark) for links and buttons, so the accent color in Settings has no effect.
+- Your text font and font size in **Settings → Appearance** are used as usual. The theme’s default text font is the system font.
+- Accent color: the theme uses its own blue-gray (light) and sea green (dark) for links and buttons, so the accent color in Settings has no effect.
 - Sticky-note colors are chosen by depth (folders) or by order (bookmarks). You cannot pick a color for a single folder.
-- If you add your own snippet to change something, you may need `!important`, because the snippet uses it in many places.
+- To change something with your own CSS snippet, most parts can be overridden with plain selectors. A few rules still use `!important` (see [Known limitations](#known-limitations)).
 
 ## Corkboard Info Bar plugin
 
-The plugin lives in its own repository, [CorkboardInfoBar](https://github.com/kobito-tools/CorkboardInfoBar). With this snippet on, its bar is drawn as wood, with a small kobito at the left end. It has five labels:
+The plugin lives in its own repository, [CorkboardInfoBar](https://github.com/kobito-tools/CorkboardInfoBar). With this theme on, its bar is drawn as wood, with a small kobito at the left end. It has five labels:
 
 | Label | Shows |
 |---|---|
@@ -152,7 +152,7 @@ The plugin lives in its own repository, [CorkboardInfoBar](https://github.com/ko
 | Last changed | When the current note was last changed |
 | Clock | Today’s date and the time |
 
-- Click a label to fold it. With this snippet, a folded label is a round brass pushpin. Click again to open it.
+- Click a label to fold it. With this theme, a folded label is a round brass pushpin. Click again to open it.
 - Drag a label to change the order.
 - The plugin only reads your notes. It does not change files and does not use the network.
 - The labels are in English, and the plugin is desktop only.
@@ -161,25 +161,16 @@ For details, see the plugin’s README.
 
 ## Known limitations
 
-- **Desktop only.** The layout is not made for Obsidian on iPhone, iPad or Android. The plugin does not load there either.
+- **Made for the desktop.** On iPhone, iPad and Android the theme loads and stays usable, but the layout is not designed for small screens. The plugin is desktop only.
 - **Tested on macOS only.** The left end of the info bar leaves room for the macOS window buttons. On Windows and Linux, spacing may look off.
-- **The top 44 px are kept for the info bar.** Without the plugin, an empty wooden strip stays at the top of the window. The macOS window buttons sit in that strip.
-- **Do not reorder the file list with CSS `order`.** Obsidian draws the file list with virtual scrolling (only the rows on screen exist). If a snippet moves rows with `order`, rows disappear or jump while you scroll. Use Obsidian’s sort menu or a plugin to change the order. The snippet itself does not use `order`.
+- **The info bar is 44 px high with this theme.** The space is kept only while the plugin is on. Without it, the window starts at the tabs as usual.
+- **Do not reorder the file list with CSS `order`.** Obsidian draws the file list with virtual scrolling (only the rows on screen exist). If a CSS snippet moves rows with `order`, rows disappear or jump while you scroll. Use Obsidian’s sort menu or a plugin to change the order. The theme itself does not use `order`.
 - **Accent color and cursor are replaced.** The accent color setting has no effect, and the mouse pointer is a pencil everywhere except in text.
-- **Many `!important` rules.** Your own snippets need `!important` to override some parts.
+- **A few `!important` rules remain.** 35 declarations keep the paper and wood looks against Obsidian’s own hover and selection styles, plus one for “Reduce motion”. To change those parts with your own snippet, you need `!important` too.
 - **Only some views get the notebook.** Markdown, PDF and Bases are drawn as a ring notebook. Canvas, graph and other views keep Obsidian’s look on the desk.
 - **Narrow windows.** Below 700 px wide, frames and margins get thinner.
-- The snippet turns off its animations when macOS “Reduce motion” is on.
-- It changes many of Obsidian’s internal class names. A new Obsidian version can break parts of it until the snippet is updated.
-
-### Why a snippet and not a theme
-
-Obsidian themes are installed from `.obsidian/themes/` and listed in the community theme directory. Corkboard Studio is shipped as a snippet for now because:
-
-- Obsidian’s [theme guidelines](https://docs.obsidian.md/Themes/App+themes/Theme+guidelines) ask themes to avoid `!important`, and the snippet uses it a lot.
-- The layout expects the companion plugin (the space at the top), and a theme cannot declare that it is desktop only.
-
-A snippet also leaves your theme choice alone, so you can turn it on and off quickly.
+- The theme turns off its animations when macOS “Reduce motion” is on.
+- It changes many of Obsidian’s internal class names. A new Obsidian version can break parts of it until the theme is updated.
 
 ## For developers
 
@@ -187,25 +178,25 @@ A snippet also leaves your theme choice alone, so you can turn it on and off qui
 
 [`demo-vault/`](demo-vault) is a small vault with made-up research notes, reading notes, a project plan and daily notes. Every name in it is fictional. It is the vault used for the screenshots.
 
-To try it, copy the snippet into it, then open it with **Open folder as vault** in Obsidian’s vault switcher:
+To try it, copy the theme into it, then open it with **Open folder as vault** in Obsidian’s vault switcher:
 
 ```bash
-mkdir -p demo-vault/.obsidian/snippets
+mkdir -p "demo-vault/.obsidian/themes/Corkboard Studio"
 ```
 
 ```bash
-cp snippets/corkboard-studio.css demo-vault/.obsidian/snippets/
+cp theme.css manifest.json "demo-vault/.obsidian/themes/Corkboard Studio/"
 ```
 
 For the info bar, also put the plugin’s `main.js`, `manifest.json` and `styles.css` (from the [CorkboardInfoBar](https://github.com/kobito-tools/CorkboardInfoBar) releases) into `demo-vault/.obsidian/plugins/corkboard-info-bar/`.
 
-The demo vault already turns on the snippet and the plugin. Obsidian asks whether to trust the vault’s author before it turns on the plugin.
+The demo vault already selects the theme and turns on the plugin. Obsidian asks whether to trust the vault’s author before it turns on the plugin.
 
-### Layout of the snippet
+### Layout of the theme
 
-`corkboard-studio.css` starts with a table of contents. Colors are set as variables (`--cc-*`) under `:root, .theme-light` and `.theme-dark`. Textures (wood, cork, rings, paper) are inline SVG, so nothing is loaded from the network.
+`theme.css` starts with a table of contents. Colors are set as variables (`--cc-*`) under `:root, .theme-light` and `.theme-dark`. Textures (wood, cork, rings, paper) are inline SVG, so nothing is loaded from the network.
 
-Section 4 styles the info bar. The plugin’s own `styles.css` places the bar and gives it a plain look with zero-specificity selectors. This snippet only sets the size variables (`--cib-height`, `--cib-inset-start`, `--cib-inset-end`) and the wooden look on top.
+Section 4 styles the info bar. The plugin’s own `styles.css` places the bar and gives it a plain look with zero-specificity selectors. This theme only sets the size variables (`--cib-height`, `--cib-inset-start`, `--cib-inset-end`) and the wooden look on top, and only while the plugin is on (`body.corkboard-info-bar-active`).
 
 ### Issues
 
