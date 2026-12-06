@@ -1659,10 +1659,6 @@ body :is(
 .sidebar-toggle-button.mod-left,
 .sidebar-toggle-button.mod-right {
   padding: 5px 7px;
-  /* Exception: after a sidebar is collapsed and expanded, Obsidian leaves an inline
-     style="overflow: hidden" on the toggle, which would clip the pin.
-     Only an important declaration outranks an inline style. */
-  overflow: visible !important;
   border-left: 0;
   border-right: 0;
   background: transparent;
@@ -1675,6 +1671,34 @@ body :is(
 .theme-dark .sidebar-toggle-button.mod-right {
   background: transparent;
   background-color: transparent;
+}
+
+/* While the right sidebar animates, Obsidian sets an inline overflow: hidden on
+   the right toggle. Make its box big enough for the pin, its shadow and the
+   hover lift (about 10px left, 9px up, 23px right, 25px down), and cancel the
+   growth with negative margins so nothing moves. Selector matches Obsidian's
+   macOS rule (0,5,0) so the padding here wins. */
+.workspace-tabs .workspace-tab-header-container > .sidebar-toggle-button.mod-secondary.mod-right {
+  height: calc(var(--header-height) - 1px + 26px);
+  margin: -9px -23px -17px -10px;
+  padding: 14px 30px 5px 17px;
+  pointer-events: none;
+}
+
+.mod-macos.is-hidden-frameless:not(.is-popout-window, .is-mobile) .workspace-tabs .workspace-tab-header-container > .sidebar-toggle-button.mod-secondary.mod-right {
+  padding-inline-end: 31px;
+}
+
+/* Only the old box (and the pin) take clicks */
+.workspace-tabs .workspace-tab-header-container > .sidebar-toggle-button.mod-secondary.mod-right::before {
+  content: "";
+  position: absolute;
+  inset: 9px 23px 17px 10px;
+  pointer-events: auto;
+}
+
+.workspace-tabs .workspace-tab-header-container > .sidebar-toggle-button.mod-secondary.mod-right .clickable-icon {
+  pointer-events: auto;
 }
 
 /* ==========================================================================
