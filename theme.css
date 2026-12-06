@@ -482,7 +482,7 @@ body .corkboard-info-widget-icon svg {
    ========================================================================== */
 
 .mod-sidedock {
-  /* Shared grid for sidebar ball-pins (tab row and search option pins) */
+  /* Shared grid for the sidebar tab ball-pins */
   --cc-pin-size: 26px;
   --cc-pin-pitch: 36px;
   --cc-pin-start: 4px;
@@ -601,20 +601,28 @@ body .corkboard-info-widget-icon svg {
   box-sizing: border-box;
 }
 
-/* Search controls: input on the first row, two ball-pins below */
+/* Search controls: the input (with "Aa" inside, as in Obsidian) and the
+   search settings ball-pin beside it on one row */
+.mod-left-split .workspace-leaf-content[data-type="search"] {
+  /* Gap between the input and the settings pin; the count/sort row ends at the
+     input's right edge, so it uses the same numbers */
+  --cc-search-gap: 6px;
+  --cc-search-end: calc(var(--cc-pin-size) + var(--cc-search-gap));
+}
+
 .mod-left-split .workspace-leaf-content[data-type="search"] .search-row {
-  position: relative;
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: var(--cc-search-gap);
   width: calc(100% - 4px);
   min-height: 32px;
-  margin: 2px 2px 50px;
+  margin: 2px 2px 12px;
   box-sizing: border-box;
 }
 
 .mod-left-split .workspace-leaf-content[data-type="search"] .global-search-input-container {
-  /* Static, so both pins are positioned against .search-row */
-  position: static;
-  width: 100%;
+  position: relative;
+  flex: 1 1 auto;
   min-width: 0;
   margin: 0;
   box-sizing: border-box;
@@ -627,32 +635,70 @@ body .corkboard-info-widget-icon svg {
   box-sizing: border-box;
 }
 
-.mod-left-split .workspace-leaf-content[data-type="search"] .global-search-input-container > .input-right-decorator.clickable-icon,
+/* Room for "Aa" while empty (Obsidian already leaves room for "Aa" and the clear button once typed) */
+.mod-left-split .workspace-leaf-content[data-type="search"] .global-search-input-container input:placeholder-shown {
+  padding-inline-end: 34px;
+}
+
+/* Settings: a ball-pin on the same row, centered on the input */
 .mod-left-split .workspace-leaf-content[data-type="search"] .search-row > .clickable-icon {
-  position: absolute;
-  top: calc(100% + 10px);
-  inset-inline-end: auto;
+  flex: 0 0 auto;
   margin: 0;
-  /* Same box as the tab pins (26px, no padding) */
   box-sizing: border-box;
   padding: 0;
 }
 
-/* Shared by the pins (.search-row) and the sort dropdown (.search-results-info) */
-.mod-left-split .workspace-leaf-content[data-type="search"] {
-  /* Horizontal offset of .search-row from the tab header row */
-  --cc-search-row-inset: 0px;
+/* "Aa": a small stamp inside the memo strip instead of a ball-pin.
+   Obsidian positions it (and moves it left of the clear button) */
+.mod-left-split .workspace-leaf-content[data-type="search"] .global-search-input-container > .input-right-decorator.clickable-icon,
+.mod-left-split .workspace-leaf-content[data-type="search"] .global-search-input-container > .input-right-decorator.clickable-icon:hover {
+  position: absolute;
+  top: 50%;
+  width: auto;
+  height: 20px;
+  min-width: 0;
+  margin: 0;
+  padding: 0 4px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--cc-ink);
+  opacity: 0.5;
+  box-shadow: none;
+  transform: translateY(-50%);
+  isolation: auto;
+  --icon-size: 15px;
 }
 
-/* "Aa" under the first tab pin, search settings under the second */
-.mod-left-split .workspace-leaf-content[data-type="search"] .global-search-input-container > .input-right-decorator.clickable-icon {
-  left: calc(var(--cc-pin-start) + (var(--cc-pin-pitch) - var(--cc-pin-size)) / 2 - var(--cc-search-row-inset));
-  /* Cancel Obsidian's translateY(-50%) centering */
+.mod-left-split .workspace-leaf-content[data-type="search"] .global-search-input-container > .input-right-decorator.clickable-icon:hover {
+  opacity: 0.8;
+}
+
+/* On: inked and boxed, like a stamped tick on the memo */
+.mod-left-split .workspace-leaf-content[data-type="search"] .global-search-input-container > .input-right-decorator.clickable-icon.is-active,
+.mod-left-split .workspace-leaf-content[data-type="search"] .global-search-input-container > .input-right-decorator.clickable-icon.is-active:hover {
+  border-color: rgb(70 110 150 / 55%);
+  background: rgb(120 160 200 / 22%);
+  color: var(--cc-ink);
+  opacity: 1;
+}
+
+.theme-dark .mod-left-split .workspace-leaf-content[data-type="search"] .global-search-input-container > .input-right-decorator.clickable-icon.is-active,
+.theme-dark .mod-left-split .workspace-leaf-content[data-type="search"] .global-search-input-container > .input-right-decorator.clickable-icon.is-active:hover {
+  border-color: rgb(150 190 230 / 50%);
+  background: rgb(120 160 200 / 20%);
+}
+
+.mod-left-split .workspace-leaf-content[data-type="search"] .global-search-input-container > .input-right-decorator.clickable-icon::before,
+.mod-left-split .workspace-leaf-content[data-type="search"] .global-search-input-container > .input-right-decorator.clickable-icon::after {
+  content: none;
+}
+
+.mod-left-split .workspace-leaf-content[data-type="search"] .global-search-input-container > .input-right-decorator.clickable-icon svg,
+.mod-left-split .workspace-leaf-content[data-type="search"] .global-search-input-container > .input-right-decorator.clickable-icon:hover svg {
+  color: currentColor;
   transform: none;
-}
-
-.mod-left-split .workspace-leaf-content[data-type="search"] .search-row > .clickable-icon {
-  left: calc(var(--cc-pin-start) + var(--cc-pin-pitch) + (var(--cc-pin-pitch) - var(--cc-pin-size)) / 2 - var(--cc-search-row-inset));
+  filter: none;
 }
 
 /* Search options: an opaque paper card */
@@ -806,15 +852,15 @@ body .prompt :is(.suggestion-item, .menu-item):is(:hover, .is-selected, .selecte
   opacity: 0.82;
 }
 
-/* Result count and sort order as paper labels. Count on the left, sort order on the right;
-   in a narrow sidebar the sort wraps above */
+/* Result count (left) and sort order (right) as paper labels on one row,
+   ending at the search input's right edge. The sort label shrinks with "..." */
 .mod-left-split .workspace-leaf-content[data-type="search"] .search-results-info {
   display: flex;
-  flex-wrap: wrap-reverse;
+  flex-wrap: nowrap;
   justify-content: space-between;
   align-items: center;
   gap: 6px;
-  margin: 0 2px 8px;
+  margin: 0 calc(2px + var(--cc-search-end)) 10px 2px;
   padding: 0;
   border-bottom: 0;
   opacity: 1;
@@ -859,13 +905,20 @@ body .prompt :is(.suggestion-item, .menu-item):is(:hover, .is-selected, .selecte
 
 .mod-left-split .workspace-leaf-content[data-type="search"] .search-results-result-count {
   flex: 0 0 auto;
+  box-sizing: border-box;
+  white-space: nowrap;
 }
 
-.mod-left-split .workspace-leaf-content[data-type="search"] .search-results-info .dropdown {
+.mod-left-split .workspace-leaf-content[data-type="search"] .search-results-info .dropdown:not(.is-measuring) {
   flex: 0 1 auto;
+  width: var(--dropdown-fitted-width, auto);
   min-width: 0;
   max-width: 100%;
   margin-inline-start: auto;
+  box-sizing: border-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* "..." badge */
