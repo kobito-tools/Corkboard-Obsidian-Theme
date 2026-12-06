@@ -8,7 +8,7 @@
    1.  Tokens (light, dark)
    2.  Cursor
    3.  Desk frame & workspace shell
-   4.  Top info bar (styling for the Corkboard Info Bar plugin)
+   4.  Top info bar (styling for the Corkboard Studio Info Bar plugin)
    5.  Sidebars: cork boards, search, popovers, toggles, bookmarks, pin grid
    6.  Ball-pin buttons
    7.  Left ribbon
@@ -280,7 +280,7 @@ body.theme-dark {
 }
 
 /* ==========================================================================
-   4. Top Info Bar (styling for the Corkboard Info Bar plugin)
+   4. Top Info Bar (styling for the Corkboard Studio Info Bar plugin)
    ========================================================================== */
 
 /* Layout, position and behavior come from the plugin's styles.css, which uses

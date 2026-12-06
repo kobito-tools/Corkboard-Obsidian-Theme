@@ -2,7 +2,7 @@
 
 Corkboard Studio is an Obsidian theme that turns the window into a stationery desk: a wooden desk frame, cork boards for the sidebars, sticky notes for files and folders, and a ring notebook for the note you are reading.
 
-It pairs with [Corkboard Info Bar](https://github.com/kobito-tools/Corkboard-Obsidian-Plugin), a small Obsidian plugin that puts the current note, character count, vault stats and a clock in a bar across the top of the window. With this theme on, that bar becomes wood. Each one also works on its own.
+It pairs with [Corkboard Studio Info Bar](https://github.com/kobito-tools/Corkboard-Obsidian-Plugin), a small Obsidian plugin that puts the current note, character count, vault stats and a clock in a bar across the top of the window. With this theme on, that bar becomes wood. Each one also works on its own.
 
 Corkboard Studio is part of [kobito-tools](https://github.com/kobito-tools), a series of small Mac tools.
 
@@ -35,7 +35,7 @@ All screenshots were taken in a small vault of made-up notes, with Obsidian set 
 
 | No. | Part |
 |---|---|
-| 1 | Info bar (Corkboard Info Bar plugin) |
+| 1 | Info bar (Corkboard Studio Info Bar plugin) |
 | 2 | Left ribbon: wooden blocks |
 | 3 | Ball-pin buttons |
 | 4 | File list: sticky notes, colored by folder depth |
@@ -82,7 +82,7 @@ There are two parts. Both are in Obsidian’s community lists, and each works wi
 | Part | What it is | Needed? |
 |---|---|---|
 | Corkboard Studio | The look (community theme) | Yes |
-| [Corkboard Info Bar](https://github.com/kobito-tools/Corkboard-Obsidian-Plugin) | The info bar at the top (community plugin) | Optional |
+| [Corkboard Studio Info Bar](https://github.com/kobito-tools/Corkboard-Obsidian-Plugin) | The info bar at the top (community plugin) | Optional |
 
 ### The theme
 
@@ -92,7 +92,7 @@ There are two parts. Both are in Obsidian’s community lists, and each works wi
 ### The info bar plugin (optional)
 
 1. In **Settings → Community plugins**, turn on community plugins if you have not already (Obsidian calls this turning off Restricted mode).
-2. Click **Browse**, search for “Corkboard Info Bar”, then click **Install** and **Enable**.
+2. Click **Browse**, search for “Corkboard Studio Info Bar”, then click **Install** and **Enable**.
 
 | Theme | Plugin | Result |
 |---|---|---|
@@ -110,7 +110,7 @@ If you cannot use the community lists, install the theme by hand:
 2. In your vault, make the folder `.obsidian/themes/Corkboard Studio/` and put the two files in it. The folder name must be exactly `Corkboard Studio`. `.obsidian` is a hidden folder; in Finder, press `⌘⇧.` to show it.
 3. In **Settings → Appearance → Themes**, choose **Corkboard Studio**. If it is not in the list, restart Obsidian.
 
-To install the plugin by hand, see the [Corkboard-Obsidian-Plugin](https://github.com/kobito-tools/Corkboard-Obsidian-Plugin) repository.
+To install the plugin by hand, put its files in `.obsidian/plugins/corkboard-studio-info-bar/`. See the [Corkboard-Obsidian-Plugin](https://github.com/kobito-tools/Corkboard-Obsidian-Plugin) repository for the steps.
 
 If you used an earlier version of Corkboard Studio as a CSS snippet, turn the snippet off and delete `corkboard-studio.css` from `.obsidian/snippets/` before you switch to the theme.
 
@@ -140,7 +140,7 @@ Things to know while you use it:
 - Sticky-note colors are chosen by depth (folders) or by order (bookmarks). You cannot pick a color for a single folder.
 - To change something with your own CSS snippet, plain selectors are enough. The theme does not use `!important`.
 
-## Corkboard Info Bar plugin
+## Corkboard Studio Info Bar plugin
 
 The plugin lives in its own repository, [Corkboard-Obsidian-Plugin](https://github.com/kobito-tools/Corkboard-Obsidian-Plugin). With this theme on, its bar is drawn as wood, with a small kobito at the left end. It has five labels:
 
