@@ -2,7 +2,7 @@
 
 Corkboard Studio is a CSS snippet for Obsidian that turns the window into a stationery desk: a wooden desk frame, cork boards for the sidebars, sticky notes for files and folders, and a ring notebook for the note you are reading.
 
-It comes with a small companion plugin, Corkboard Info Bar, which puts the current note, character count, vault stats and a clock in a wooden bar across the top of the window.
+It is made to go with [Corkboard Info Bar](https://github.com/kobito-tools/CorkboardInfoBar), a small Obsidian plugin that puts the current note, character count, vault stats and a clock in a bar across the top of the window. With this snippet on, that bar becomes wood.
 
 Corkboard Studio is part of [kobito-tools](https://github.com/kobito-tools), a series of small Mac tools.
 
@@ -78,12 +78,12 @@ The info bar, light and dark.
 
 ## Install
 
-The repository has two parts. You can use the snippet alone, but it is designed together with the plugin (see [Known limitations](#known-limitations)).
+There are two parts. You can use the snippet alone, but it is designed together with the plugin (see [Known limitations](#known-limitations)).
 
-| Folder | What it is | Goes into |
+| Part | What it is | Where it comes from |
 |---|---|---|
-| `snippets/corkboard-studio.css` | The look itself (CSS snippet) | `.obsidian/snippets/` in your vault |
-| `plugins/corkboard-info-bar/` | The info bar (community plugin) | `.obsidian/plugins/` in your vault |
+| `snippets/corkboard-studio.css` | The look itself (CSS snippet) | This repository. Goes into `.obsidian/snippets/` in your vault |
+| Corkboard Info Bar | The info bar (community plugin) | Obsidian’s Community plugins, or the [CorkboardInfoBar](https://github.com/kobito-tools/CorkboardInfoBar) repository |
 
 `.obsidian` is a hidden folder. In Finder, press `⌘⇧.` to show hidden files.
 
@@ -105,13 +105,14 @@ Or, on this page on GitHub, click **Code → Download ZIP** and double-click the
 
 ### The info bar plugin
 
-1. Copy the whole `plugins/corkboard-info-bar/` folder into `.obsidian/plugins/` in your vault. The folder should hold `main.js` and `manifest.json`.
-2. In **Settings → Community plugins**, turn on community plugins if you have not already (Obsidian calls this turning off Restricted mode).
-3. Under **Installed plugins**, turn on **Corkboard Info Bar**. If it is not listed, click the reload button next to the heading.
+1. In **Settings → Community plugins**, turn on community plugins if you have not already (Obsidian calls this turning off Restricted mode).
+2. Click **Browse**, search for “Corkboard Info Bar”, then click **Install** and **Enable**.
 
-To update later, replace the same files with the new ones and reload the snippet, or turn the plugin off and on again.
+To install it by hand instead, see the [CorkboardInfoBar](https://github.com/kobito-tools/CorkboardInfoBar) repository. The plugin works without this snippet too; then it uses Obsidian’s own colors.
 
-To remove them, turn them off in the settings and delete `corkboard-studio.css` and the `corkboard-info-bar` folder.
+To update the snippet later, replace `corkboard-studio.css` with the new one and reload the snippet. The plugin is updated from Community plugins.
+
+To remove the snippet, turn it off in the settings and delete `corkboard-studio.css`.
 
 ## Settings and use
 
@@ -141,7 +142,7 @@ Things to know while you use it:
 
 ## Corkboard Info Bar plugin
 
-A wooden bar across the top of the window, with a small kobito at its left end. It has five labels:
+The plugin lives in its own repository, [CorkboardInfoBar](https://github.com/kobito-tools/CorkboardInfoBar). With this snippet on, its bar is drawn as wood, with a small kobito at the left end. It has five labels:
 
 | Label | Shows |
 |---|---|
@@ -151,19 +152,18 @@ A wooden bar across the top of the window, with a small kobito at its left end. 
 | Last changed | When the current note was last changed |
 | Clock | Today’s date and the time |
 
-- Click a label to fold it into a round brass pushpin. Click again to open it.
+- Click a label to fold it. With this snippet, a folded label is a round brass pushpin. Click again to open it.
 - Drag a label to change the order.
-- The order and folded labels are saved in `data.json` in the plugin folder. It is made on first use and is not part of this repository.
-- The counts update as you type (at most every 0.25 seconds) and every 30 seconds.
 - The plugin only reads your notes. It does not change files and does not use the network.
-- The labels are in English.
-- It is desktop only (`isDesktopOnly` in `manifest.json`).
+- The labels are in English, and the plugin is desktop only.
+
+For details, see the plugin’s README.
 
 ## Known limitations
 
 - **Desktop only.** The layout is not made for Obsidian on iPhone, iPad or Android. The plugin does not load there either.
 - **Tested on macOS only.** The left end of the info bar leaves room for the macOS window buttons. On Windows and Linux, spacing may look off.
-- **The top 44 px are kept for the info bar.** Without the plugin, an empty wooden strip stays at the top of the window.
+- **The top 44 px are kept for the info bar.** Without the plugin, an empty wooden strip stays at the top of the window. The macOS window buttons sit in that strip.
 - **Do not reorder the file list with CSS `order`.** Obsidian draws the file list with virtual scrolling (only the rows on screen exist). If a snippet moves rows with `order`, rows disappear or jump while you scroll. Use Obsidian’s sort menu or a plugin to change the order. The snippet itself does not use `order`.
 - **Accent color and cursor are replaced.** The accent color setting has no effect, and the mouse pointer is a pencil everywhere except in text.
 - **Many `!important` rules.** Your own snippets need `!important` to override some parts.
@@ -187,19 +187,17 @@ A snippet also leaves your theme choice alone, so you can turn it on and off qui
 
 [`demo-vault/`](demo-vault) is a small vault with made-up research notes, reading notes, a project plan and daily notes. Every name in it is fictional. It is the vault used for the screenshots.
 
-To try it, copy the snippet and the plugin into it, then open it with **Open folder as vault** in Obsidian’s vault switcher:
+To try it, copy the snippet into it, then open it with **Open folder as vault** in Obsidian’s vault switcher:
 
 ```bash
-mkdir -p demo-vault/.obsidian/snippets demo-vault/.obsidian/plugins
+mkdir -p demo-vault/.obsidian/snippets
 ```
 
 ```bash
 cp snippets/corkboard-studio.css demo-vault/.obsidian/snippets/
 ```
 
-```bash
-cp -R plugins/corkboard-info-bar demo-vault/.obsidian/plugins/
-```
+For the info bar, also put the plugin’s `main.js`, `manifest.json` and `styles.css` (from the [CorkboardInfoBar](https://github.com/kobito-tools/CorkboardInfoBar) releases) into `demo-vault/.obsidian/plugins/corkboard-info-bar/`.
 
 The demo vault already turns on the snippet and the plugin. Obsidian asks whether to trust the vault’s author before it turns on the plugin.
 
@@ -207,12 +205,16 @@ The demo vault already turns on the snippet and the plugin. Obsidian asks whethe
 
 `corkboard-studio.css` starts with a table of contents. Colors are set as variables (`--cc-*`) under `:root, .theme-light` and `.theme-dark`. Textures (wood, cork, rings, paper) are inline SVG, so nothing is loaded from the network.
 
+Section 4 styles the info bar. The plugin’s own `styles.css` places the bar and gives it a plain look with zero-specificity selectors. This snippet only sets the size variables (`--cib-height`, `--cib-inset-start`, `--cib-inset-end`) and the wooden look on top.
+
 ### Issues
 
 Bug reports and requests are welcome in [Issues](../../issues).
 
 ### License
 
-Corkboard Studio and Corkboard Info Bar are released under the [MIT License](LICENSE).
+Corkboard Studio is released under the [MIT License](LICENSE).
 
 The software is provided “as is”, without warranty of any kind. The author is not liable for any damage arising from its use. See [LICENSE](LICENSE) for details.
+
+Corkboard Studio is not affiliated with or endorsed by Obsidian.

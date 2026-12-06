@@ -1,9 +1,0 @@
-{
-  "id": "corkboard-info-bar",
-  "name": "Corkboard Info Bar",
-  "version": "1.0.0",
-  "minAppVersion": "1.5.0",
-  "description": "Adds a corkboard-style title bar with vault, note, character count, clock, and kobito widgets.",
-  "author": "kobito-tools",
-  "isDesktopOnly": true
-}

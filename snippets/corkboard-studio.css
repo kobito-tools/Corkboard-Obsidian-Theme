@@ -8,7 +8,7 @@
    1.  Tokens (light, dark)
    2.  Cursor
    3.  Desk frame & workspace shell
-   4.  Top info bar (corkboard-info-bar plugin)
+   4.  Top info bar (styling for the Corkboard Info Bar plugin)
    5.  Sidebars: cork boards, search, popovers, toggles, bookmarks, pin grid
    6.  Ball-pin buttons
    7.  Left ribbon
@@ -278,24 +278,30 @@ body.theme-dark {
 }
 
 /* ==========================================================================
-   4. Top Info Bar (corkboard-info-bar plugin)
+   4. Top Info Bar (styling for the Corkboard Info Bar plugin)
    ========================================================================== */
+
+/* Layout, position and behavior come from the plugin's styles.css, which uses
+   zero-specificity selectors. This section only sets the size variables and the
+   wooden look. The space at the top is kept even without the plugin, so the
+   macOS window buttons never overlap the tabs. */
+
+body:not(.is-mobile) {
+  --cib-height: 44px;
+  --cib-inset-start: 14px;
+  --cib-inset-end: 14px;
+}
+body.mod-macos.is-hidden-frameless:not(.is-mobile):not(.is-fullscreen) {
+  --cib-inset-start: 96px;
+}
 
 body:not(.is-mobile) .app-container {
   box-sizing: border-box;
-  padding-top: 44px;
+  padding-top: var(--cib-height);
 }
 
-.corkboard-info-bar {
-  position: fixed;
-  z-index: 1000;
-  inset: 0 0 auto 0;
-  box-sizing: border-box;
-  height: 44px;
-  display: flex;
-  align-items: center;
+body .corkboard-info-bar {
   gap: 9px;
-  padding: 2px 14px 2px 96px;
   border-bottom: 2px solid var(--cc-frame);
   background-color: var(--cc-wood-base);
   background-image:
@@ -306,44 +312,30 @@ body:not(.is-mobile) .app-container {
   background-position: 0 0, 0 0;
   color: var(--cc-ink);
   box-shadow: inset 0 -1px rgb(255 255 255 / 26%), 0 2px 5px rgb(49 31 18 / 18%);
-  pointer-events: none;
-  user-select: none;
-  -webkit-app-region: drag;
 }
 
-.theme-dark .corkboard-info-bar {
+body.theme-dark .corkboard-info-bar {
   border-bottom-color: #120c08;
-  background-color: var(--cc-wood-base);
   background-image:
     linear-gradient(180deg, rgb(92 64 44 / 22%), rgb(0 0 0 / 34%)),
     var(--cc-wood-svg);
   box-shadow: inset 0 -1px rgb(111 82 58 / 22%), 0 3px 8px rgb(0 0 0 / 48%);
 }
 
-.corkboard-info-kobito {
+body .corkboard-info-kobito {
   width: 40px;
   height: 40px;
-  flex: 0 0 40px;
-  object-fit: contain;
   filter: drop-shadow(0 1px 1px rgb(59 68 65 / 22%));
   transform: rotate(-2deg);
 }
 
-.corkboard-info-widgets {
-  min-width: 0;
-  flex: 1;
-  display: flex;
-  align-items: center;
+body .corkboard-info-widgets {
   gap: 8px;
-  overflow: visible;
   transform: translateY(1px);
 }
 
-.corkboard-info-widget {
-  min-width: 0;
+body .corkboard-info-widget {
   height: 30px;
-  display: flex;
-  align-items: center;
   gap: 6px;
   padding: 4px 9px;
   border: 1px solid rgb(212 197 170 / 90%);
@@ -358,33 +350,22 @@ body:not(.is-mobile) .app-container {
     1px 2px 0 rgb(91 62 34 / 18%),
     0 5px 9px rgb(59 38 22 / 10%);
   font-size: 11px;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
   cursor: grab;
-  pointer-events: auto;
-  -webkit-app-region: no-drag;
   transition: width 150ms ease, padding 150ms ease, background-color 120ms ease, transform 120ms ease;
 }
 
-.corkboard-info-widget:first-child {
-  flex: 1 1 260px;
-}
-
-.corkboard-info-widget:hover {
+body .corkboard-info-widget:hover {
   background: var(--cc-sheet);
+  color: var(--cc-subtle);
   transform: translateY(-2px) rotate(-0.12deg);
   box-shadow: inset 0 1px rgb(255 255 255 / 84%), 2px 4px 0 rgb(91 62 34 / 16%), 0 8px 13px rgb(59 38 22 / 12%);
 }
 
-.corkboard-info-widget:active {
+body .corkboard-info-widget:active {
   cursor: grabbing;
 }
 
-.corkboard-info-widget.is-dragging {
-  opacity: 0.45;
-}
-
-.theme-dark .corkboard-info-widget:not(.is-collapsed) {
+body.theme-dark .corkboard-info-widget:not(.is-collapsed) {
   border-color: #463d35;
   background: rgb(33 31 29 / 95%);
   color: #cbc4b9;
@@ -394,18 +375,16 @@ body:not(.is-mobile) .app-container {
     2px 3px 0 rgb(0 0 0 / 40%),
     0 7px 11px rgb(0 0 0 / 22%);
 }
-.theme-dark .corkboard-info-widget:not(.is-collapsed):hover {
+body.theme-dark .corkboard-info-widget:not(.is-collapsed):hover {
   background: #2e2c29;
 }
 
-/* Collapsed widgets: round brass pushpins */
-.corkboard-info-widget.is-collapsed {
+/* Folded labels: round brass pushpins */
+body .corkboard-info-widget.is-collapsed {
   width: 30px;
   min-width: 30px;
   flex: 0 0 30px;
-  justify-content: center;
   padding-inline: 5px;
-  border-radius: 50%;
   position: relative;
   overflow: visible;
   border: 0;
@@ -416,7 +395,7 @@ body:not(.is-mobile) .app-container {
   cursor: pointer !important;
 }
 
-.corkboard-info-widget.is-collapsed::before {
+body .corkboard-info-widget.is-collapsed::before {
   content: "";
   position: absolute;
   z-index: 1;
@@ -431,7 +410,7 @@ body:not(.is-mobile) .app-container {
   pointer-events: none;
 }
 
-.corkboard-info-widget.is-collapsed::after {
+body .corkboard-info-widget.is-collapsed::after {
   content: "";
   position: absolute;
   z-index: 0;
@@ -446,13 +425,13 @@ body:not(.is-mobile) .app-container {
   pointer-events: none;
 }
 
-.corkboard-info-widget.is-collapsed:hover {
+body .corkboard-info-widget.is-collapsed:hover {
   background: transparent;
   box-shadow: none;
   transform: none;
 }
 
-.corkboard-info-widget.is-collapsed:hover::before {
+body .corkboard-info-widget.is-collapsed:hover::before {
   transform: translateY(-5px) scale(1.05);
   box-shadow:
     inset -2px -3px 3px rgb(79 46 12 / 25%),
@@ -460,11 +439,11 @@ body:not(.is-mobile) .app-container {
     0 12px 13px rgb(61 39 23 / 13%);
 }
 
-.corkboard-info-widget.is-collapsed:hover::after {
+body .corkboard-info-widget.is-collapsed:hover::after {
   height: 11px;
 }
 
-.corkboard-info-widget-icon {
+body .corkboard-info-widget-icon {
   width: 14px;
   height: 14px;
   flex: 0 0 14px;
@@ -473,24 +452,14 @@ body:not(.is-mobile) .app-container {
   transition: transform 160ms ease;
 }
 
-.corkboard-info-widget.is-collapsed:hover .corkboard-info-widget-icon {
+body .corkboard-info-widget.is-collapsed:hover .corkboard-info-widget-icon {
   transform: translateY(-5px) scale(1.05);
 }
 
-.corkboard-info-widget-icon svg {
+body .corkboard-info-widget-icon svg {
   width: 14px;
   height: 14px;
   stroke-width: 2;
-}
-
-.corkboard-info-widget-label {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.corkboard-info-widget.is-collapsed .corkboard-info-widget-label {
-  display: none;
 }
 
 /* ==========================================================================
