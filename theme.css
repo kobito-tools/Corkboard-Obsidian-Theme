@@ -365,7 +365,6 @@ body .corkboard-info-widget {
     0 5px 9px rgb(59 38 22 / 10%);
   font-size: calc(var(--font-ui-smaller) - 1px);
   cursor: grab;
-  transition: width 150ms ease, padding 150ms ease, background-color 120ms ease, transform 120ms ease;
 }
 
 body .corkboard-info-widget:hover {
@@ -406,7 +405,12 @@ body .corkboard-info-widget.is-collapsed {
   color: #202826;
   box-shadow: none;
   isolation: isolate;
-  cursor: pointer !important;
+}
+
+/* Pointer, not the pencil (0,2,3) or the grab cursors of the open label */
+body .corkboard-info-widget.is-collapsed.is-collapsed,
+body .corkboard-info-widget.is-collapsed:active {
+  cursor: pointer;
 }
 
 body .corkboard-info-widget.is-collapsed::before {
@@ -420,7 +424,6 @@ body .corkboard-info-widget.is-collapsed::before {
     radial-gradient(circle at 30% 24%, rgb(255 246 204 / 82%) 0 6%, transparent 8%),
     radial-gradient(circle at 43% 38%, var(--cc-brass-light) 0 48%, var(--cc-brass-mid) 70%, var(--cc-brass-dark) 100%);
   box-shadow: inset -2px -3px 4px rgb(79 46 12 / 34%), 1px 2px 2px rgb(59 38 22 / 25%);
-  transition: transform 160ms ease, box-shadow 160ms ease;
   pointer-events: none;
 }
 
@@ -435,7 +438,6 @@ body .corkboard-info-widget.is-collapsed::after {
   border-radius: 2px 2px 0 0;
   background: linear-gradient(90deg, #544f45, #fff8e5 46% 62%, #655d50);
   box-shadow: 1px 1px 1px rgb(59 38 22 / 32%);
-  transition: height 160ms ease;
   pointer-events: none;
 }
 
@@ -463,7 +465,6 @@ body .corkboard-info-widget-icon {
   flex: 0 0 14px;
   position: relative;
   z-index: 2;
-  transition: transform 160ms ease;
 }
 
 body .corkboard-info-widget.is-collapsed:hover .corkboard-info-widget-icon {
@@ -541,15 +542,14 @@ body .corkboard-info-widget-icon svg {
   background: transparent;
   box-shadow: none;
   opacity: 0;
-  transition: opacity 140ms ease, background-color 140ms ease;
 }
 
 .workspace-leaf-resize-handle:hover,
 .workspace-split .workspace-leaf-resize-handle:hover,
 .workspace-leaf-resize-handle:active,
 .workspace-split .workspace-leaf-resize-handle:active {
-  border-color: var(--cc-frame) !important;
-  background: linear-gradient(90deg, var(--cc-frame-highlight), var(--cc-frame)) !important;
+  border-color: var(--cc-frame);
+  background: linear-gradient(90deg, var(--cc-frame-highlight), var(--cc-frame));
   box-shadow: 0 0 0 1px rgb(91 62 34 / 22%);
   opacity: 0.85;
 }
@@ -596,7 +596,7 @@ body .corkboard-info-widget-icon svg {
 .mod-left-split .workspace-leaf-content[data-type="search"] .view-content {
   position: relative;
   min-width: 0;
-  padding: 0 8px 10px !important;
+  padding: 0 8px 10px;
   overflow: hidden;
   box-sizing: border-box;
 }
@@ -832,8 +832,8 @@ body .prompt :is(.suggestion-item, .menu-item):is(:hover, .is-selected, .selecte
   padding: 0 8px;
   border: 1px solid var(--cc-label-edge);
   border-radius: 2px;
-  background-color: var(--cc-label-paper) !important;
-  color: var(--cc-label-ink) !important;
+  background-color: var(--cc-label-paper);
+  color: var(--cc-label-ink);
   font-size: var(--font-ui-smaller);
   box-shadow: 1px 2px 0 rgb(91 55 27 / 22%);
   transform: none;
@@ -1068,15 +1068,22 @@ body .mod-sidedock .checkbox-container.is-enabled:active::after {
   padding: 9px 24px 6px 9px;
   box-sizing: border-box;
   overflow: visible;
-  border: 0 !important;
+  border: 0;
   border-radius: 1px 1px 12px 1px / 1px 1px 4px 1px;
-  background-color: var(--cc-bm-color, var(--cc-bm-peach)) !important;
+  background-color: var(--cc-bm-color, var(--cc-bm-peach));
   background-image:
     /* glue band */
     linear-gradient(180deg, rgb(110 80 40 / 10%) 0 5px, rgb(255 255 255 / 28%) 5px 6px, transparent 6px),
     /* matte paper, slightly lighter at the top */
     linear-gradient(178deg, rgb(255 255 255 / 16%), transparent 55%, rgb(90 60 25 / 6%));
-  color: var(--cc-note-ink) !important;
+  color: var(--cc-note-ink);
+  /* Obsidian's hover, active and selected rules read these */
+  --nav-item-background-hover: var(--cc-bm-color, var(--cc-bm-peach));
+  --nav-item-background-active: var(--cc-bm-color, var(--cc-bm-peach));
+  --nav-item-background-selected: var(--cc-bm-color, var(--cc-bm-peach));
+  --nav-item-color-hover: var(--cc-note-ink);
+  --nav-item-color-active: var(--cc-note-ink);
+  --nav-item-color-selected: var(--cc-note-ink);
   box-shadow:
     inset 0 -1px 0 rgb(84 54 20 / 10%),
     0 1px 1px rgb(38 20 8 / 18%),
@@ -1085,18 +1092,23 @@ body .mod-sidedock .checkbox-container.is-enabled:active::after {
   /* Paper back, seen in the curl */
   --cc-curl-back: color-mix(in srgb, var(--cc-bm-color, var(--cc-bm-peach)) 72%, #ffffff);
   transform: none;
-  transition: box-shadow 150ms ease, filter 140ms ease;
 }
 
 /* Group children: group color, slightly indented */
 .mod-left-split .workspace-leaf-content[data-type="bookmarks"] .tree-item-children > .tree-item > .tree-item-self {
   width: calc(100% - 26px);
   margin-inline-start: 16px;
-  background-color: color-mix(in srgb, var(--cc-bm-color, var(--cc-bm-peach)) 82%, #ffffff) !important;
+  background-color: color-mix(in srgb, var(--cc-bm-color, var(--cc-bm-peach)) 82%, #ffffff);
+  --nav-item-background-hover: color-mix(in srgb, var(--cc-bm-color, var(--cc-bm-peach)) 82%, #ffffff);
+  --nav-item-background-active: color-mix(in srgb, var(--cc-bm-color, var(--cc-bm-peach)) 82%, #ffffff);
+  --nav-item-background-selected: color-mix(in srgb, var(--cc-bm-color, var(--cc-bm-peach)) 82%, #ffffff);
 }
 
 .theme-dark .mod-left-split .workspace-leaf-content[data-type="bookmarks"] .tree-item-children > .tree-item > .tree-item-self {
-  background-color: color-mix(in srgb, var(--cc-bm-color, var(--cc-bm-peach)) 85%, #000000) !important;
+  background-color: color-mix(in srgb, var(--cc-bm-color, var(--cc-bm-peach)) 85%, #000000);
+  --nav-item-background-hover: color-mix(in srgb, var(--cc-bm-color, var(--cc-bm-peach)) 85%, #000000);
+  --nav-item-background-active: color-mix(in srgb, var(--cc-bm-color, var(--cc-bm-peach)) 85%, #000000);
+  --nav-item-background-selected: color-mix(in srgb, var(--cc-bm-color, var(--cc-bm-peach)) 85%, #000000);
 }
 
 /* Red ribbon hanging from the top edge */
@@ -1134,7 +1146,7 @@ body .mod-sidedock .checkbox-container.is-enabled:active::after {
   flex: 0 0 auto;
   margin: 1px 6px 0 0;
   padding: 0;
-  color: inherit !important;
+  color: inherit;
 }
 
 .mod-left-split .workspace-leaf-content[data-type="bookmarks"] .tree-item-inner {
@@ -1172,8 +1184,14 @@ body .mod-sidedock .checkbox-container.is-enabled:active::after {
   padding-bottom: 9px;
   /* Replaces Obsidian's .mod-top-left-space padding; --cc-frame-left keeps
      room for the macOS window buttons when the info bar is not shown */
-  padding-inline-start: calc(var(--cc-pin-start) + var(--cc-frame-left, 0px)) !important;
+  padding-inline-start: calc(var(--cc-pin-start) + var(--cc-frame-left, 0px));
   border-bottom: 3px solid var(--cc-frame);
+}
+
+/* Same padding, specific enough to beat the hidden-frame padding-left of
+   Obsidian (0,5,0) and of the info bar plugin (0,7,1) on the top-left tab row */
+body.is-hidden-frameless .workspace-split.mod-sidedock.mod-left-split .workspace-tabs.mod-top.mod-top-left-space .workspace-tab-header-container {
+  padding-inline-start: calc(var(--cc-pin-start) + var(--cc-frame-left, 0px));
 }
 
 .mod-sidedock .nav-header {
@@ -1222,7 +1240,9 @@ body .mod-sidedock .checkbox-container.is-enabled:active::after {
 .mod-sidedock .workspace-sidedock-vault-profile {
   margin: 6px 7px 7px;
   padding: 5px 7px 5px 10px;
-  border: 1px solid #8f6037 !important;
+  border: 1px solid #8f6037;
+  --divider-width: 1px;
+  --divider-color: #8f6037;
   border-radius: 3px;
   background:
     linear-gradient(103deg, rgb(255 255 255 / 40%), transparent 36%),
@@ -1237,7 +1257,8 @@ body .mod-sidedock .checkbox-container.is-enabled:active::after {
 }
 
 .theme-dark .mod-sidedock .workspace-sidedock-vault-profile {
-  border-color: #5f4634 !important;
+  border-color: #5f4634;
+  --divider-color: #5f4634;
   background:
     linear-gradient(103deg, rgb(255 255 255 / 5%), transparent 36%),
     linear-gradient(180deg, #2c2824, #211e1b);
@@ -1273,11 +1294,27 @@ body .mod-sidedock .checkbox-container.is-enabled:active::after {
   position: relative;
   border: 0;
   border-radius: 50%;
-  background: transparent !important;
-  color: #151c1f !important;
+  background: transparent;
+  color: #151c1f;
+  /* Obsidian's selected-tab, open-menu and pressed rules read these */
+  --icon-color-hover: #151c1f;
+  --icon-color-focused: #151c1f;
+  --tab-text-color-focused-active-current: #151c1f;
+  --tab-text-color-focused-highlighted: #151c1f;
+  /* Obsidian's selected nav button background */
+  --background-modifier-hover: transparent;
   box-shadow: none;
   isolation: isolate;
-  cursor: pointer !important;
+}
+
+/* Pointer over the pencil cursor rule (0,2,3) */
+body :is(
+  .mod-sidedock .clickable-icon,
+  .mod-sidedock .workspace-tab-header-inner-icon,
+  .sidebar-toggle-button.mod-left .clickable-icon,
+  .sidebar-toggle-button.mod-right .clickable-icon
+) {
+  cursor: pointer;
 }
 
 /* Row 1 sidebar tabs: blue */
@@ -1332,7 +1369,6 @@ body .mod-sidedock .checkbox-container.is-enabled:active::after {
     2px 4px 3px rgb(30 16 6 / 34%),
     4px 7px 9px rgb(30 16 6 / 18%);
   transform: translate(0, -1px);
-  transition: transform 170ms ease, box-shadow 170ms ease;
   pointer-events: none;
 }
 
@@ -1350,7 +1386,6 @@ body .mod-sidedock .checkbox-container.is-enabled:active::after {
   height: 24px;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='24' viewBox='0 0 28 24'%3E%3Cdefs%3E%3ClinearGradient id='n' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%2343484e'/%3E%3Cstop offset='.42' stop-color='%23ffffff'/%3E%3Cstop offset='.72' stop-color='%23b5bcc4'/%3E%3Cstop offset='1' stop-color='%234f545b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cellipse cx='15.6' cy='21.2' rx='2.2' ry='1.2' fill='%231b0e06' opacity='.62'/%3E%3Cpath d='M15.8 21.1 L23.5 18.8 L22.6 17.5 L15.4 20.6 Z' fill='%23190d05' opacity='.34'/%3E%3Cpath d='M12.2 2.5 L14.4 2.3 L16.0 21.0 L15.1 21.2 Z' fill='url(%23n)'/%3E%3Cpath d='M13.0 3.0 L15.3 20.4' stroke='%23ffffff' stroke-width='.55' opacity='.85'/%3E%3C/svg%3E") no-repeat 0 0 / 28px 24px;
   transform: translate(0, 0);
-  transition: transform 170ms ease;
   pointer-events: none;
 }
 
@@ -1368,7 +1403,6 @@ body .mod-sidedock .checkbox-container.is-enabled:active::after {
   color: #151c1f;
   stroke: currentColor;
   transform: translate(0, -1px);
-  transition: transform 170ms ease;
   filter: drop-shadow(0 1px 0 rgb(255 255 255 / 42%));
 }
 
@@ -1377,7 +1411,11 @@ body .mod-sidedock .checkbox-container.is-enabled:active::after {
 .sidebar-toggle-button.mod-left .clickable-icon:hover,
 .sidebar-toggle-button.mod-right .clickable-icon:hover {
   background: transparent;
-  color: #0e1417 !important;
+  color: #0e1417;
+  --icon-color-hover: #0e1417;
+  --icon-color-focused: #0e1417;
+  --tab-text-color-focused-active-current: #0e1417;
+  --tab-text-color-focused-highlighted: #0e1417;
   box-shadow: none;
   transform: none;
 }
@@ -1412,7 +1450,9 @@ body .mod-sidedock .checkbox-container.is-enabled:active::after {
 .mod-sidedock .workspace-sidedock-vault-profile .clickable-icon {
   width: 27px;
   height: 27px;
-  color: #202826 !important;
+  color: #202826;
+  --icon-color-hover: #202826;
+  --icon-color-focused: #202826;
 }
 
 .mod-sidedock .workspace-sidedock-vault-profile .clickable-icon::before {
@@ -1438,7 +1478,6 @@ body .mod-sidedock .checkbox-container.is-enabled:active::after {
   background: linear-gradient(90deg, #4d4941 0 20%, #fffdf0 43% 63%, #625b4f 84% 100%);
   box-shadow: 1px 1px 2px rgb(59 38 22 / 36%);
   transform: none;
-  transition: height 170ms ease;
 }
 
 .mod-sidedock .workspace-sidedock-vault-profile .clickable-icon svg {
@@ -1476,6 +1515,9 @@ body .mod-sidedock .checkbox-container.is-enabled:active::after {
 .sidebar-toggle-button.mod-left,
 .sidebar-toggle-button.mod-right {
   padding: 5px 7px;
+  /* Exception: after a sidebar is collapsed and expanded, Obsidian leaves an inline
+     style="overflow: hidden" on the toggle, which would clip the pin.
+     Only an important declaration outranks an inline style. */
   overflow: visible !important;
   border-left: 0;
   border-right: 0;
@@ -1579,9 +1621,10 @@ body:not(.is-mobile):has(.workspace-split.mod-left-split.is-sidedock-collapsed):
 body .workspace-ribbon::before,
 body .workspace-ribbon.is-collapsed::before,
 body .side-dock-ribbon::before,
-body .side-dock-ribbon.is-collapsed::before {
+body .side-dock-ribbon.is-collapsed::before,
+body .workspace-ribbon.mod-primary::before {
   display: none;
-  content: none !important;
+  content: none;
   background: transparent;
 }
 
@@ -1595,8 +1638,8 @@ body .side-dock-ribbon.is-collapsed::before {
   align-items: center;
   justify-content: center;
   border-bottom: 0;
-  background: transparent !important;
-  overflow: visible !important;
+  background: transparent;
+  overflow: visible;
 }
 
 .workspace-ribbon .side-dock-actions,
@@ -1658,7 +1701,6 @@ body .side-dock-ribbon.is-collapsed::before {
     0 3px 0 var(--cc-block-edge),
     0 4px 6px rgb(58 35 16 / 26%);
   transform: translateY(0);
-  transition: transform 130ms ease, box-shadow 130ms ease, filter 130ms ease;
   cursor: pointer;
 }
 
@@ -1714,7 +1756,7 @@ body .side-dock-ribbon.is-collapsed::before {
 .theme-dark .side-dock-ribbon .side-dock-actions .clickable-icon,
 .theme-dark .side-dock-ribbon .side-dock-settings .clickable-icon,
 .theme-dark .side-dock-ribbon-action {
-  border-color: var(--cc-block-edge) !important;
+  border-color: var(--cc-block-edge);
   background-color: #3b281c;
   background-image:
     linear-gradient(180deg, rgb(146 104 72 / 34%) 0%, rgb(62 42 29 / 28%) 52%, rgb(16 10 6 / 44%) 100%),
@@ -1878,7 +1920,6 @@ body .side-dock-ribbon.is-collapsed::before {
     3px 4px 6px rgb(38 20 8 / 22%);
   /* Notes lie flat */
   transform: none;
-  transition: filter 140ms ease, box-shadow 150ms ease;
 }
 
 .theme-dark .nav-files-container .tree-item-self.nav-folder-title,
@@ -1933,7 +1974,6 @@ body .side-dock-ribbon.is-collapsed::before {
   transform: none;
   filter: blur(1.4px);
   pointer-events: none;
-  transition: width 180ms ease, height 180ms ease, opacity 180ms ease;
 }
 
 .theme-dark .nav-files-container .tree-item-self.nav-folder-title::before,
@@ -1976,7 +2016,6 @@ body .side-dock-ribbon.is-collapsed::before {
   box-shadow: none;
   clip-path: none;
   pointer-events: none;
-  transition: width 180ms ease, background-size 180ms ease, opacity 180ms ease;
 }
 
 /* Name and tags above the curl */
@@ -2350,8 +2389,10 @@ body .side-dock-ribbon.is-collapsed::before {
   box-shadow: none;
 }
 
-.workspace-split.mod-root .workspace-tabs.mod-top-right-space .workspace-tab-header-container {
-  padding-right: 46px !important;
+.workspace-split.mod-root .workspace-tabs.mod-top-right-space .workspace-tab-header-container,
+/* Beats Obsidian's macOS hidden-frame padding-right (0,8,0) */
+body.mod-macos.is-hidden-frameless .workspace .workspace-split.mod-root .workspace-tabs.mod-top-right-space .workspace-tab-header-container {
+  padding-right: 46px;
 }
 
 .theme-dark .workspace-split.mod-root .workspace-tab-header-container {
@@ -2363,7 +2404,12 @@ body .side-dock-ribbon.is-collapsed::before {
   align-items: center;
   gap: 8px;
   padding: 3px 4px 2px;
-  overflow: visible !important;
+  overflow: visible;
+}
+
+/* Beats Obsidian's overflow: clip on unstacked tab strips (0,4,0) */
+.workspace-split.mod-root .workspace-tabs .workspace-tab-header-container-inner {
+  overflow: visible;
 }
 
 /* Remove Obsidian's tab curves and dividers */
@@ -2401,7 +2447,6 @@ body .side-dock-ribbon.is-collapsed::before {
   box-shadow: none;
   filter: drop-shadow(0 2px 2px rgb(46 28 12 / 30%)) drop-shadow(0 4px 6px rgb(46 28 12 / 14%));
   transform: none;
-  transition: transform 130ms ease, filter 130ms ease;
 }
 
 .workspace-split.mod-root .workspace-tab-header:hover {
@@ -2436,16 +2481,25 @@ body .side-dock-ribbon.is-collapsed::before {
   height: 20px;
   margin: 0;
   padding: 0 4px;
-  border: 0 !important;
+  border: 0;
   border-radius: 0;
-  background: transparent !important;
+  background: transparent;
+  /* Obsidian's selected and hover rules read these */
+  --tab-inner-background-active: transparent;
+  --tab-inner-background-hover: transparent;
+  --tab-inner-border-color-active: currentcolor;
+  --tab-inner-border-color-hover: currentcolor;
   color: inherit;
   box-shadow: none;
 }
 
 .workspace-split.mod-root .workspace-tab-header-inner-title,
 .workspace-split.mod-root .workspace-tab-header-inner-close-button {
-  color: #4f453b !important;
+  color: #4f453b;
+  --tab-text-color-focused: #4f453b;
+  --tab-text-color-focused-active: #4f453b;
+  --tab-text-color-focused-active-current: #4f453b;
+  --tab-text-color-focused-highlighted: #4f453b;
   opacity: 0.88;
   font-weight: 560;
   text-shadow: 0 1px 0 rgb(255 255 255 / 32%);
@@ -2453,7 +2507,11 @@ body .side-dock-ribbon.is-collapsed::before {
 
 .workspace-split.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-title,
 .workspace-split.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-close-button {
-  color: #18130d !important;
+  color: #18130d;
+  --tab-text-color-focused: #18130d;
+  --tab-text-color-focused-active: #18130d;
+  --tab-text-color-focused-active-current: #18130d;
+  --tab-text-color-focused-highlighted: #18130d;
   opacity: 1;
   font-weight: 700;
   text-shadow: none;
@@ -2461,14 +2519,22 @@ body .side-dock-ribbon.is-collapsed::before {
 
 .theme-dark .workspace-split.mod-root .workspace-tab-header-inner-title,
 .theme-dark .workspace-split.mod-root .workspace-tab-header-inner-close-button {
-  color: #aba296 !important;
+  color: #aba296;
+  --tab-text-color-focused: #aba296;
+  --tab-text-color-focused-active: #aba296;
+  --tab-text-color-focused-active-current: #aba296;
+  --tab-text-color-focused-highlighted: #aba296;
   opacity: 0.86;
   text-shadow: 0 1px 1px rgb(0 0 0 / 64%);
 }
 
 .theme-dark .workspace-split.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-title,
 .theme-dark .workspace-split.mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-close-button {
-  color: #fff9ee !important;
+  color: #fff9ee;
+  --tab-text-color-focused: #fff9ee;
+  --tab-text-color-focused-active: #fff9ee;
+  --tab-text-color-focused-active-current: #fff9ee;
+  --tab-text-color-focused-highlighted: #fff9ee;
   opacity: 1;
   font-weight: 700;
 }
@@ -2776,7 +2842,6 @@ button,
 .suggestion-item,
 .menu-item {
   border-radius: 7px;
-  transition: background-color 120ms ease, box-shadow 120ms ease, transform 120ms ease;
 }
 
 button,
@@ -3002,7 +3067,7 @@ button:active,
 }
 
 .mod-left-split .workspace-leaf-content[data-type="search"] .search-result.is-collapsed .search-result-file-title {
-  border-bottom-color: transparent !important;
+  border-bottom-color: transparent;
 }
 
 /* Matches: small index cards */
@@ -3028,7 +3093,8 @@ button:active,
   border-bottom: 1px solid rgb(150 118 74 / 30%);
 }
 
-.theme-dark .mod-left-split .workspace-leaf-content[data-type="search"] .search-result .search-result-file-title {
+/* Open results only: a folded result keeps a transparent rule line */
+.theme-dark .mod-left-split .workspace-leaf-content[data-type="search"] .search-result:not(.is-collapsed) .search-result-file-title {
   border-bottom-color: rgb(255 240 210 / 18%);
 }
 
@@ -3079,10 +3145,97 @@ body :is(
   outline-offset: 2px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
+/* Motion: theme transitions run only when the system does not ask for reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  body .corkboard-info-widget {
+    transition: width 150ms ease, padding 150ms ease, background-color 120ms ease, transform 120ms ease;
+  }
+
+  body .corkboard-info-widget.is-collapsed::before {
+    transition: transform 160ms ease, box-shadow 160ms ease;
+  }
+
+  body .corkboard-info-widget.is-collapsed::after {
+    transition: height 160ms ease;
+  }
+
+  body .corkboard-info-widget-icon {
+    transition: transform 160ms ease;
+  }
+
+  .workspace-leaf-resize-handle,
+  .workspace-split .workspace-leaf-resize-handle {
+    transition: opacity 140ms ease, background-color 140ms ease;
+  }
+
+  .mod-left-split .workspace-leaf-content[data-type="bookmarks"] .tree-item-self {
+    transition: box-shadow 150ms ease, filter 140ms ease;
+  }
+
+  .mod-sidedock .clickable-icon::before,
+  .mod-sidedock .workspace-tab-header-inner-icon::before,
+  .sidebar-toggle-button.mod-left .clickable-icon::before,
+  .sidebar-toggle-button.mod-right .clickable-icon::before {
+    transition: transform 170ms ease, box-shadow 170ms ease;
+  }
+
+  .mod-sidedock .clickable-icon::after,
+  .mod-sidedock .workspace-tab-header-inner-icon::after,
+  .sidebar-toggle-button.mod-left .clickable-icon::after,
+  .sidebar-toggle-button.mod-right .clickable-icon::after {
+    transition: transform 170ms ease;
+  }
+
+  .mod-sidedock .clickable-icon svg,
+  .mod-sidedock .workspace-tab-header-inner-icon svg,
+  .sidebar-toggle-button.mod-left .clickable-icon svg,
+  .sidebar-toggle-button.mod-right .clickable-icon svg {
+    transition: transform 170ms ease;
+  }
+
+  .mod-sidedock .workspace-sidedock-vault-profile .clickable-icon::after {
+    transition: height 170ms ease;
+  }
+
+  .workspace-ribbon .side-dock-actions .clickable-icon,
+  .workspace-ribbon .side-dock-settings .clickable-icon,
+  .side-dock-ribbon .side-dock-actions .clickable-icon,
+  .side-dock-ribbon .side-dock-settings .clickable-icon,
+  .side-dock-ribbon-action {
+    transition: transform 130ms ease, box-shadow 130ms ease, filter 130ms ease;
+  }
+
+  .nav-files-container .tree-item-self.nav-folder-title,
+  .nav-files-container .tree-item-self.nav-file-title,
+  .mod-right-split .tree-item-self,
+  .mod-right-split .search-result-file-title {
+    transition: filter 140ms ease, box-shadow 150ms ease;
+  }
+
+  .nav-files-container .tree-item-self.nav-folder-title::before,
+  .nav-files-container .tree-item-self.nav-file-title::before,
+  .mod-right-split .tree-item-self::before {
+    transition: width 180ms ease, height 180ms ease, opacity 180ms ease;
+  }
+
+  .nav-files-container .tree-item-self.nav-folder-title::after,
+  .nav-files-container .tree-item-self.nav-file-title::after,
+  .mod-right-split .tree-item-self::after,
+  .mod-left-split .workspace-leaf-content[data-type="bookmarks"] .tree-item-self::after {
+    transition: width 180ms ease, background-size 180ms ease, opacity 180ms ease;
+  }
+
+  .workspace-split.mod-root .workspace-tab-header,
+  .workspace-split.mod-root .workspace-tab-header:hover,
+  .workspace-split.mod-root .workspace-tab-header.is-active {
+    transition: transform 130ms ease, filter 130ms ease;
+  }
+
+  button,
+  .clickable-icon,
+  .workspace-tab-header,
+  .suggestion-item,
+  .menu-item {
+    transition: background-color 120ms ease, box-shadow 120ms ease, transform 120ms ease;
   }
 }
