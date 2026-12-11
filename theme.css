@@ -554,6 +554,35 @@ body .corkboard-info-widget-icon svg {
   opacity: 0.85;
 }
 
+/* Split panes: a thin wood line in the middle of the handle */
+.workspace-split.mod-root .workspace-leaf-resize-handle {
+  --cc-split-line: rgb(74 48 24 / 34%);
+  --cc-split-px: 1px;
+  --cc-split-size: var(--cc-split-px) 100%;
+  border-color: transparent;
+  background: linear-gradient(var(--cc-split-line), var(--cc-split-line)) center / var(--cc-split-size) no-repeat;
+  box-shadow: none;
+  opacity: 1;
+}
+
+.workspace-split.mod-root.mod-horizontal > * > .workspace-leaf-resize-handle,
+.workspace-split.mod-root .workspace-split.mod-horizontal > * > .workspace-leaf-resize-handle {
+  --cc-split-size: 100% var(--cc-split-px);
+}
+
+.workspace-split.mod-root .workspace-leaf-resize-handle:is(:hover, :active, .is-active) {
+  --cc-split-line: rgb(74 48 24 / 62%);
+  --cc-split-px: 2px;
+}
+
+.theme-dark .workspace-split.mod-root .workspace-leaf-resize-handle {
+  --cc-split-line: rgb(236 204 162 / 18%);
+}
+
+.theme-dark .workspace-split.mod-root .workspace-leaf-resize-handle:is(:hover, :active, .is-active) {
+  --cc-split-line: rgb(236 204 162 / 36%);
+}
+
 /* Sidebar containers stay transparent over the cork */
 .mod-sidedock .workspace-leaf-content,
 .mod-sidedock .workspace-tab-container,
@@ -2780,6 +2809,14 @@ body.mod-macos.is-hidden-frameless .workspace .workspace-split.mod-root .workspa
   overflow: visible;
   background: transparent;
   filter: none;
+}
+
+/* The leaf margins make the leaf taller than its container. Obsidian's
+   overflow: hidden still lets a focused view scroll the container, which
+   lifts that pane's paper above the others. clip looks the same but cannot
+   scroll. Stacked tabs keep their horizontal scrolling. */
+.workspace-split.mod-root .workspace-tabs:not(.mod-stacked) > .workspace-tab-container {
+  overflow: clip;
 }
 
 /* Default paper card for root views */
